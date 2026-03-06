@@ -1,0 +1,253 @@
+.how-it-works-section {
+  background-color: var(--color-white);
+}
+
+.interaction-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+  margin-top: 48px;
+}
+
+/* Tree Visualizer */
+.tree-visual-container {
+  position: relative;
+  height: 500px;
+  background: var(--color-bg-secondary);
+  border-radius: var(--radius-lg);
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  padding-bottom: 40px;
+  overflow: hidden;
+}
+
+.tree-graphic {
+  position: relative;
+  width: 200px;
+  height: 300px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.soil {
+  position: absolute;
+  bottom: -20px;
+  width: 300px;
+  height: 40px;
+  background: var(--color-brand-green-dark);
+  border-radius: 50%;
+  opacity: 0.8;
+  z-index: 10;
+}
+
+.seed {
+  position: absolute;
+  bottom: 10px;
+  width: 16px;
+  height: 12px;
+  background: var(--color-brand-green);
+  border-radius: 50% 50% 40% 40%;
+  transition: all var(--transition-slow);
+  z-index: 5;
+}
+
+.roots {
+  position: absolute;
+  bottom: 0px;
+  width: 2px;
+  height: 0px;
+  background: var(--color-brand-green-light);
+  transition: all var(--transition-slow);
+}
+
+.trunk {
+  position: absolute;
+  bottom: 20px;
+  width: 12px;
+  height: 0;
+  background: var(--color-brand-green-dark);
+  border-radius: 6px;
+  transform-origin: bottom center;
+  transition: all var(--transition-slow);
+  z-index: 8;
+}
+
+.tree-branch {
+  position: absolute;
+  background: var(--color-brand-green-dark);
+  border-radius: 4px;
+  transform-origin: bottom center;
+  transition: all var(--transition-slow);
+  opacity: 0;
+  width: 6px;
+  height: 0px;
+  z-index: 7;
+}
+
+.b-left { bottom: 80px; transform: rotate(-45deg); left: 45%; }
+.b-right { bottom: 120px; transform: rotate(40deg); right: 45%; }
+.b-top { bottom: 160px; transform: rotate(-15deg); left: 50%; }
+
+.canopy {
+  position: absolute;
+  background: var(--color-brand-green);
+  border-radius: 50%;
+  transition: all 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+  opacity: 0;
+  transform: scale(0);
+  z-index: 6;
+  filter: drop-shadow(0 10px 20px rgba(43, 89, 63, 0.2));
+}
+
+.block-1 { width: 140px; height: 140px; bottom: 140px; left: -20px; background: var(--color-brand-green-light); }
+.block-2 { width: 160px; height: 160px; bottom: 120px; right: -30px; }
+.block-3 { width: 180px; height: 180px; bottom: 180px; left: 10px; background: var(--color-accent); }
+
+/* Step 1: Plant */
+.step-1 .seed { opacity: 1; transform: scale(1); }
+.step-1 .roots { height: 15px; opacity: 1; }
+
+/* Step 2: Growth */
+.step-2 .seed { opacity: 0; transform: translateY(-10px) scale(0); }
+.step-2 .roots { height: 30px; width: 4px; opacity: 1; border-radius: 4px; }
+.step-2 .trunk { height: 140px; }
+.step-2 .tree-branch { opacity: 1; }
+.step-2 .b-left { height: 40px; }
+.step-2 .b-right { height: 50px; }
+.step-2 .canopy { opacity: 0.8; transform: scale(0.4); }
+
+/* Step 3: Maturity */
+.step-3 .seed { opacity: 0; }
+.step-3 .roots { height: 50px; width: 6px; opacity: 1; border-radius: 6px; }
+.step-3 .trunk { height: 220px; width: 18px; }
+.step-3 .tree-branch { opacity: 1; width: 8px; }
+.step-3 .b-left { height: 80px; bottom: 100px; }
+.step-3 .b-right { height: 90px; bottom: 140px; }
+.step-3 .b-top { height: 60px; bottom: 180px; opacity: 1; }
+.step-3 .canopy { opacity: 0.9; transform: scale(1); }
+.step-3 .block-1 { transform: scale(1) translate(-10px, 10px); }
+.step-3 .block-2 { transform: scale(1) translate(10px, -5px); }
+.step-3 .block-3 { transform: scale(1.1) translate(0, -15px); }
+
+/* Metrics Floating Card */
+.active-metrics {
+  position: absolute;
+  top: 32px;
+  right: 32px;
+  min-width: 180px;
+}
+
+.metrics-card {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.metric-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.metric-label {
+  font-size: 0.75rem;
+  color: var(--color-text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.metric-value {
+  font-size: 1.25rem;
+  color: var(--color-brand-green-dark);
+}
+
+/* Steps Content */
+.steps-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.step-item {
+  display: flex;
+  gap: 24px;
+  padding: 24px 0;
+  cursor: pointer;
+  opacity: 0.5;
+  transition: all var(--transition-normal);
+  position: relative;
+}
+
+.step-item:hover {
+  opacity: 0.8;
+}
+
+.step-item.active {
+  opacity: 1;
+}
+
+.step-item.passed {
+  opacity: 0.7;
+}
+
+.step-indicator {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.step-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--color-bg-tertiary);
+  border: 2px solid var(--color-brand-green-light);
+  transition: all var(--transition-normal);
+  z-index: 2;
+  position: relative;
+}
+
+.step-item.active .step-dot,
+.step-item.passed .step-dot {
+  background: var(--color-brand-green);
+  border-color: var(--color-brand-green);
+  box-shadow: 0 0 0 4px var(--color-bg-secondary);
+}
+
+.step-line {
+  position: absolute;
+  top: 16px;
+  bottom: -48px;
+  width: 2px;
+  background: var(--color-bg-tertiary);
+  z-index: 1;
+}
+
+.step-item:last-child .step-line {
+  display: none;
+}
+
+.step-item.passed .step-line {
+  background: var(--color-brand-green-light);
+}
+
+.step-text h3 {
+  margin-bottom: 8px;
+  color: var(--color-text-primary);
+  transition: color var(--transition-normal);
+}
+
+.step-item.active .step-text h3 {
+  color: var(--color-brand-green);
+  font-size: 1.75rem;
+}
+
+@media (max-width: 768px) {
+  .interaction-container {
+    grid-template-columns: 1fr;
+  }
+}

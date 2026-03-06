@@ -1,0 +1,72 @@
+.trust-section {
+  position: relative;
+  background-color: var(--color-bg-tertiary);
+  overflow: hidden;
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  padding: 160px 0;
+}
+
+.trust-bg-tree {
+  position: absolute;
+  bottom: -20%;
+  left: 50%;
+  width: 120vw;
+  height: 120vw;
+  max-width: 1400px;
+  max-height: 1400px;
+  background: radial-gradient(circle at center bottom, var(--color-brand-green-light) 0%, transparent 60%);
+  opacity: 0.15;
+  border-radius: 50%;
+  transform-origin: bottom center;
+  transition: transform 0.1s ease-out;
+  pointer-events: none;
+}
+
+.credibility-indicators {
+  display: flex;
+  justify-content: center;
+  gap: 48px;
+  flex-wrap: wrap;
+}
+
+.indicator {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--color-brand-green-dark);
+  font-weight: 500;
+  font-size: 1.125rem;
+}
+
+.indicator svg {
+  color: var(--color-brand-green);
+}
+
+.final-cta-content {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 64px 48px;
+}
+
+.final-cta-content h2 {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+}
+
+.text-highlight {
+  color: var(--color-brand-green);
+}
+
+.cta-large {
+  font-size: 1.25rem;
+  padding: 20px 48px;
+}
+
+@media (max-width: 768px) {
+  .credibility-indicators {
+    gap: 24px;
+    flex-direction: column;
+    align-items: center;
+  }
+}

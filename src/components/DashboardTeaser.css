@@ -1,0 +1,215 @@
+.dashboard-teaser-section {
+  background-color: var(--color-brand-green-dark);
+  color: var(--color-white);
+  padding: 160px 0;
+  overflow: hidden;
+}
+
+.dashboard-teaser-section h2 {
+  color: var(--color-white);
+}
+
+.dashboard-teaser-section p {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.innovation-badge {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 6px 16px;
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: inline-block;
+}
+
+.teaser-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.innovation-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.innovation-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.innovation-list li::before {
+  content: '';
+  display: block;
+  width: 8px;
+  height: 8px;
+  background-color: var(--color-brand-green-light);
+  border-radius: 50%;
+}
+
+/* Mockup Layout */
+.teaser-visual {
+  position: relative;
+  height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dashboard-mockup {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  height: 480px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  z-index: 10;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  transform: translateY(40px);
+  opacity: 0;
+  transition: all 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.teaser-visual.animate-in .dashboard-mockup {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.glow-backdrop {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 300px;
+  height: 300px;
+  background: var(--color-brand-green-light);
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.4;
+  z-index: 1;
+}
+
+.mockup-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 48px;
+}
+
+.mockup-header h3 {
+  color: var(--color-white);
+  font-size: 1.5rem;
+}
+
+.mockup-header .text-small {
+  color: rgba(255, 255, 255, 0.6);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+}
+
+.growth-tag {
+  background: rgba(127, 224, 146, 0.2);
+  color: #7fe092;
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* Abstract Personal Tree */
+.mockup-body {
+  flex: 1;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.personal-tree-viz {
+  position: relative;
+  width: 100px;
+  height: 250px;
+}
+
+.pt-trunk {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+}
+
+.pt-branch {
+  position: absolute;
+  width: 80px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.2);
+  transform-origin: left center;
+}
+
+.pt-stability {
+  bottom: 80px;
+  left: 50%;
+  transform: rotate(-30deg);
+}
+
+.pt-recovery {
+  bottom: 140px;
+  left: 50%;
+  transform: rotate(20deg);
+}
+
+.pt-protection {
+  bottom: 200px;
+  left: 50%;
+  transform: rotate(-15deg);
+  width: 60px;
+}
+
+.leaf-cluster {
+  position: absolute;
+  right: -20px;
+  top: -20px;
+  border-radius: 50%;
+  background: var(--color-brand-green-light);
+  box-shadow: 0 0 20px rgba(127, 224, 146, 0.4);
+}
+
+.leaf-cluster.lg { width: 60px; height: 60px; }
+.leaf-cluster.md { width: 40px; height: 40px; background: #aeeacc; }
+.leaf-cluster.sm { width: 30px; height: 30px; background: #daf5e6; }
+
+.branch-label {
+  position: absolute;
+  right: -60px;
+  top: 10px;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.7);
+  transform: rotate(30deg);
+}
+
+.pt-recovery .branch-label { right: -60px; top: -20px; transform: rotate(-20deg); }
+.pt-protection .branch-label { right: -70px; top: 10px; transform: rotate(15deg); }
+
+@media (max-width: 900px) {
+  .teaser-layout {
+    grid-template-columns: 1fr;
+  }
+}
